@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ES6 Calculator</title>
+    <style>
+        * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f0f2f5;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.calculator {
+    background: white;
+    padding: 30px;
+    width: 320px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+h2 {
+    margin-bottom: 20px;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    font-size: 16px;
+}
+
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+button {
+    padding: 12px;
+    border: none;
+    border-radius: 7px;
+    background: #2563eb;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+h3 {
+    margin-top: 20px;
+    color: #2563eb;
+}
+    </style>
+</head>
+<body>
+
+    <div class="calculator">
+        <h2>Calculator</h2>
+
+        <input type="number" id="num1" placeholder="Enter first number">
+
+        <input type="number" id="num2" placeholder="Enter second number">
+
+        <div class="buttons">
+            <button onclick="calculate('add')">+</button>
+            <button onclick="calculate('subtract')">-</button>
+            <button onclick="calculate('multiply')">×</button>
+            <button onclick="calculate('divide')">÷</button>
+        </div>
+
+        <h3 id="result">Result: </h3>
+    </div>
+
+    <script type="module">
+        import { add, subtract, multiply, divide } from './calculator.js';
+
+        window.calculate = function(operation) {
+
+            let a = Number(document.getElementById("num1").value);
+            let b = Number(document.getElementById("num2").value);
+
+            if (document.getElementById("num1").value === "" ||
+                document.getElementById("num2").value === "") {
+                document.getElementById("result").innerText =
+                    "Please enter both numbers";
+                return;
+            }
+
+            let answer;
+
+            switch(operation) {
+                case 'add':
+                    answer = add(a, b);
+                    break;
+
+                case 'subtract':
+                    answer = subtract(a, b);
+                    break;
+
+                case 'multiply':
+                    answer = multiply(a, b);
+                    break;
+
+                case 'divide':
+                    answer = divide(a, b);
+                    break;
+            }
+
+            document.getElementById("result").innerText =
+                "Result: " + answer;
+        };
+    </script>
+
+</body>
+</html>

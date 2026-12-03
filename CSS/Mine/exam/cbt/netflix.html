@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Midnight Horizon</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background-color: #222;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 30px;
+            background-color: #111;
+            border-radius: 8px;
+        }
+
+        /* Hero */
+
+        h1 {
+            font-size: 40px;
+            margin: 0 0 15px;
+        }
+
+        .description {
+            max-width: 650px;
+            line-height: 1.5;
+            color: #ddd;
+        }
+
+        button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            margin-right: 8px;
+            cursor: pointer;
+        }
+
+        .play {
+            background-color: white;
+            color: black;
+        }
+
+        .info {
+            background-color: #765548;
+            color: white;
+        }
+
+        /* Sections */
+
+        .section {
+            margin-top: 40px;
+        }
+
+        .section h2 {
+            font-size: 20px;
+            margin-bottom: 12px;
+        }
+
+        /* Movies */
+
+        .movies {
+            display: flex;
+            gap: 10px;
+
+            /* Horizontal Scroll */
+            overflow-x: auto;
+            overflow-y: hidden;
+
+            padding-bottom: 10px;
+        }
+
+        .movie {
+            flex: 0 0 180px;
+            height: 95px;
+            padding: 12px;
+
+            display: flex;
+            align-items: flex-end;
+
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        /* Colors */
+
+        .pink {
+            background-color: #d44a98;
+        }
+
+        .blue {
+            background-color: #1769df;
+        }
+
+        .yellow {
+            background-color: #ffc400;
+            color: black;
+        }
+
+        .orange {
+            background-color: #ff481b;
+        }
+
+        .dark {
+            background-color: #263c49;
+        }
+
+        .green {
+            background-color: #58d91d;
+            color: black;
+        }
+
+
+        /* Scrollbar */
+
+        .movies::-webkit-scrollbar {
+            height: 8px;
+        }
+
+        .movies::-webkit-scrollbar-track {
+            background-color: #333;
+            border-radius: 10px;
+        }
+
+        .movies::-webkit-scrollbar-thumb {
+            background-color: #888;
+            border-radius: 10px;
+        }
+
+
+        /* Tablet */
+
+        @media (max-width: 900px) {
+
+            .container {
+                width: 94%;
+                padding: 25px;
+            }
+
+            h1 {
+                font-size: 32px;
+            }
+
+            .movie {
+                flex-basis: 160px;
+            }
+        }
+
+
+        /* Mobile */
+
+        @media (max-width: 600px) {
+
+            .container {
+                width: 94%;
+                padding: 20px;
+                margin: 15px auto;
+            }
+
+            h1 {
+                font-size: 27px;
+            }
+
+            .description {
+                font-size: 14px;
+            }
+
+            .section {
+                margin-top: 30px;
+            }
+
+            .section h2 {
+                font-size: 18px;
+            }
+
+            .movie {
+                flex-basis: 140px;
+                height: 75px;
+                font-size: 12px;
+            }
+        }
+
+
+        /* Very Small Mobile */
+
+        @media (max-width: 400px) {
+
+            .container {
+                width: 96%;
+                padding: 15px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            button {
+                padding: 9px 14px;
+                font-size: 12px;
+            }
+
+            .movie {
+                flex-basis: 130px;
+                height: 60px;
+            }
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+    <div class="container">
+
+        <h1>Midnight Horizon</h1>
+
+        <p class="description">
+            A stranded astronaut must choose between saving her crew
+            or completing humanity's last mission before the signal fades forever.
+        </p>
+
+        <button class="play">▶ Play</button>
+        <button class="info">ⓘ More Info</button>
+
+
+        <!-- Trending -->
+
+        <div class="section">
+
+            <h2>Trending Now</h2>
+
+            <div class="movies">
+
+                <div class="movie pink">Neon Drift</div>
+                <div class="movie dark">Silent Harbor</div>
+                <div class="movie yellow">Echo Chamber</div>
+                <div class="movie blue">Last Light</div>
+                <div class="movie orange">Glass City</div>
+                <div class="movie dark">The Long Dark</div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Continue Watching -->
+
+        <div class="section">
+
+            <h2>Continue Watching</h2>
+
+            <div class="movies">
+
+                <div class="movie yellow">Echo Chamber</div>
+                <div class="movie orange">Glass City</div>
+                <div class="movie pink">Neon Drift</div>
+                <div class="movie orange">Wildfire</div>
+                <div class="movie dark">Silent Harbor</div>
+                <div class="movie dark">The Long Dark</div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Action Movies -->
+
+        <div class="section">
+
+            <h2>Action Movies</h2>
+
+            <div class="movies">
+
+                <div class="movie blue">Last Light</div>
+                <div class="movie green">Paper Moon</div>
+                <div class="movie dark">The Long Dark</div>
+                <div class="movie dark">Silent Harbor</div>
+                <div class="movie pink">Neon Drift</div>
+                <div class="movie orange">Wildfire</div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

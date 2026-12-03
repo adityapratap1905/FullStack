@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guess the Number</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            height: 100vh;
+            margin: 0;
+        }
+
+        .game {
+            background: white;
+            padding: 40px;
+            width: 350px;
+
+            text-align: center;
+
+            border-radius: 15px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+        }
+
+        h1 {
+            margin-bottom: 10px;
+        }
+
+        input {
+            width: 80%;
+            padding: 12px;
+
+            font-size: 16px;
+
+            margin: 15px 0;
+        }
+
+        button {
+            padding: 10px 20px;
+
+            font-size: 16px;
+
+            cursor: pointer;
+
+            border: none;
+            border-radius: 5px;
+        }
+
+        button:hover {
+            background: #ddd;
+        }
+
+        #message {
+            font-weight: bold;
+            min-height: 25px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="game">
+
+        <h1>Guess the Number</h1>
+
+        <p>Guess a number between 1 and 1000</p>
+        <p>You have <b>7 attempts</b></p>
+
+        <input type="number" id="guessInput" placeholder="Enter your guess">
+
+        <button onclick="checkGuess()">Guess</button>
+
+        <p id="message"></p>
+
+        <p>Attempts Left: <span id="attempts">7</span></p>
+
+        <p>Score: <span id="score">0</span></p>
+
+        <button onclick="restartGame()">Restart Game</button>
+
+    </div>
+
+    <script>
+        let randomNumber = Math.floor(Math.random() * 1000) + 1;
+
+        let attempts = 7;
+        let score = 100;
+
+        function checkGuess() {
+
+            let guess = Number(document.getElementById("guessInput").value);
+
+            if (guess < 1 || guess > 1000) {
+                document.getElementById("message").innerHTML =
+                    "Enter a number between 1 and 1000.";
+                return;
+            }
+
+            attempts--;
+
+            if (guess === randomNumber) {
+
+                document.getElementById("message").innerHTML =
+                    "Correct! The number was " + randomNumber;
+
+                document.getElementById("score").innerHTML = score;
+                document.getElementById("attempts").innerHTML = attempts;
+
+                document.getElementById("guessInput").disabled = true;
+
+                return;
+            }
+
+            // Wrong guess
+            score -= 10;
+
+            if (guess < randomNumber) {
+                document.getElementById("message").innerHTML =
+                    "Too Low! Try a higher number.";
+            } else {
+                document.getElementById("message").innerHTML =
+                    "Too High! Try a lower number.";
+            }
+
+            document.getElementById("attempts").innerHTML = attempts;
+            document.getElementById("score").innerHTML = score;
+
+            // If attempts become zero
+            if (attempts === 0) {
+
+                document.getElementById("message").innerHTML =
+                    "Game Over! The correct number was " + randomNumber;
+
+                document.getElementById("guessInput").disabled = true;
+
+                return;
+            }
+        }
+
+        function restartGame() {
+
+            randomNumber = Math.floor(Math.random() * 1000) + 1;
+
+            attempts = 7;
+            score = 100;
+
+            document.getElementById("attempts").innerHTML = attempts;
+            document.getElementById("score").innerHTML = score;
+
+            document.getElementById("message").innerHTML =
+                "Game restarted! Start guessing.";
+
+            document.getElementById("guessInput").value = "";
+
+            document.getElementById("guessInput").disabled = false;
+        }
+    </script>
+
+</body>
+
+</html>

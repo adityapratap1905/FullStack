@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>classList Toggle</title>
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #f2f4f7;
+            font-family: Arial, sans-serif;
+        }
+
+        span {
+            padding: 20px 30px;
+            background: white;
+            border: 2px solid #333;
+            border-radius: 12px;
+            font-size: 20px;
+            color: #222;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+            transition: all 0.3s ease;
+            user-select: none;
+        }
+
+        span:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        span.c {
+            background: #222;
+            color: white;
+            border-color: #222;
+        }
+
+        span:active {
+            transform: scale(0.97);
+        }
+    </style>
+</head>
+
+<body>
+
+    <span class="a b">classList is 'a b'</span>
+
+    <script>
+        const span = document.querySelector("span");
+        const classes = span.classList;
+
+        span.addEventListener("click", () => {
+            const result = classes.toggle("c");
+
+            span.textContent = `'c' ${
+                result ? "added" : "removed"
+            }; classList is now "${classes}".`;
+        });
+    </script>
+
+</body>
+</html>

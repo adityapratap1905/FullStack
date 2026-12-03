@@ -1,0 +1,23 @@
+<!-- Write a program to display the input values from an input box inside a paragraph in real time. -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>Real Time Display Input</h2>
+    <input type="text" id="username" placeholder="Enter Text">
+    <p id="output"></p>
+    <script>
+        let input=document.getElementById("username");
+        let para=document.getElementById("output");
+        input.addEventListener("input", function(){
+            para.innerText=input.value;
+        })
+
+    </script>
+</body>
+</html>

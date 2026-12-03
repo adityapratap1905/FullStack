@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShopKart - E-Commerce</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  background: #f8fafc;
+  color: #111827;
+}
+
+/* ================= NAVBAR ================= */
+
+.navbar {
+  height: 70px;
+  background: #fff;
+  border-bottom: 1px solid #e5e7eb;
+
+  display: flex;
+  align-items: center;
+  gap: 30px;
+
+  padding: 0 5%;
+}
+
+.logo {
+  color: #2563eb;
+  font-size: 20px;
+  font-weight: 700;
+
+  white-space: nowrap;
+}
+
+.logo span {
+  font-size: 18px;
+}
+
+.search {
+  max-width: 500px;
+  flex: 1;
+
+  position: relative;
+}
+
+.search input {
+  width: 100%;
+  height: 40px;
+
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+
+  padding: 0 45px 0 15px;
+  outline: none;
+}
+
+.search input:focus {
+  border-color: #2563eb;
+}
+
+.search span {
+  position: absolute;
+  right: 15px;
+  top: 9px;
+}
+
+.nav-icons {
+  display: flex;
+  gap: 20px;
+  font-size: 18px;
+}
+
+.menu-btn {
+  display: none;
+  border: none;
+  background: transparent;
+  font-size: 22px;
+}
+
+
+/* ================= BREADCRUMB ================= */
+
+.breadcrumb {
+  max-width: 1400px;
+  margin: 20px auto;
+
+  padding: 0 30px;
+
+  font-size: 13px;
+  color: #6b7280;
+}
+
+
+/* ================= MAIN LAYOUT ================= */
+
+.layout {
+  max-width: 1400px;
+  margin: auto;
+
+  padding: 0 30px 50px;
+
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 32px;
+}
+
+
+/* ================= SIDEBAR ================= */
+
+.sidebar {
+  background: #fff;
+
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+
+  padding: 20px;
+
+  height: fit-content;
+}
+
+.filter-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  margin-bottom: 20px;
+}
+
+.filter-header h3 {
+  font-size: 16px;
+}
+
+.filter-header button {
+  display: none;
+}
+
+.filter-section {
+  margin-bottom: 25px;
+}
+
+.filter-section h4 {
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+.filter-section label {
+  display: block;
+
+  color: #6b7280;
+  font-size: 13px;
+
+  margin: 10px 0;
+}
+
+.filter-section input {
+  margin-right: 7px;
+}
+
+.apply-btn {
+  width: 100%;
+
+  padding: 10px;
+
+  border: none;
+  border-radius: 6px;
+
+  background: #2563eb;
+  color: white;
+
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+.apply-btn:hover {
+  background: #1d4ed8;
+}
+
+
+/* ================= PRODUCTS ================= */
+
+.products-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin-bottom: 20px;
+
+  font-size: 13px;
+}
+
+.products-top select {
+  padding: 8px 12px;
+
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+
+  background: #fff;
+}
+
+
+/* CSS GRID */
+
+.products-grid {
+  display: grid;
+
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  gap: 24px;
+}
+
+
+/* ================= PRODUCT CARD ================= */
+
+/* Flexbox is used inside every card */
+
+.product-card {
+  background: #fff;
+
+  min-width: 0;
+
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+
+  padding: 16px;
+
+  display: flex;
+  flex-direction: column;
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+
+  overflow: hidden;
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+
+  box-shadow:
+    0 10px 25px rgba(17, 24, 39, 0.12);
+}
+
+
+/* ================= IMAGE ================= */
+
+.image-box {
+  height: 220px;
+
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  overflow: hidden;
+
+  background: #fff;
+}
+
+.image-box img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+
+  transition: transform 0.4s ease;
+}
+
+/* Image zoom */
+
+.product-card:hover .image-box img {
+  transform: scale(1.08);
+}
+
+
+/* ================= BADGES ================= */
+
+.badge {
+  position: absolute;
+
+  left: 0;
+  top: 0;
+
+  z-index: 2;
+
+  padding: 4px 7px;
+
+  border-radius: 4px;
+
+  font-size: 10px;
+  font-weight: 700;
+
+  color: white;
+}
+
+.sale {
+  background: #dc2626;
+}
+
+.new {
+  background: #10b981;
+}
+
+.heart {
+  position: absolute;
+
+  right: 5px;
+  top: 2px;
+
+  z-index: 2;
+
+  font-size: 22px;
+
+  color: #9ca3af;
+
+  cursor: pointer;
+}
+
+.heart:hover {
+  color: #dc2626;
+}
+
+
+/* ================= PRODUCT INFO ================= */
+
+.category {
+  margin-top: 8px;
+
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.product-card h3 {
+  margin-top: 6px;
+
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.rating {
+  margin-top: 8px;
+
+  color: #f59e0b;
+
+  font-size: 13px;
+}
+
+.rating span {
+  color: #6b7280;
+}
+
+
+/* ================= PRICE ================= */
+
+.price {
+  margin-top: 10px;
+
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.price del {
+  margin-left: 5px;
+
+  color: #6b7280;
+
+  font-size: 14px;
+  font-weight: 400;
+}
+
+
+/* ================= CART BUTTON ================= */
+
+.cart-btn {
+  margin-top: 14px;
+
+  width: 100%;
+
+  padding: 10px;
+
+  border: none;
+  border-radius: 6px;
+
+  background: #2563eb;
+  color: white;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: background 0.2s ease;
+}
+
+.cart-btn:hover {
+  background: #1d4ed8;
+}
+
+
+/* ================= MOBILE FILTER BAR ================= */
+
+.mobile-controls {
+  display: none;
+
+  padding: 0 20px;
+  gap: 10px;
+
+  margin-bottom: 15px;
+}
+
+.mobile-controls button {
+  flex: 1;
+
+  padding: 9px;
+
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+
+  background: #fff;
+}
+
+
+/* ================= TABLET ================= */
+
+@media (min-width: 640px) and (max-width: 1023px) {
+
+  .layout {
+    display: block;
+
+    padding: 0 20px;
+  }
+
+  .sidebar {
+    display: none;
+  }
+
+  .mobile-controls {
+    display: flex;
+  }
+
+  .products-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 20px;
+  }
+
+  .image-box {
+    height: 180px;
+  }
+}
+
+
+/* ================= MOBILE ================= */
+
+@media (max-width: 639px) {
+
+  .navbar {
+    height: 60px;
+
+    padding: 0 15px;
+
+    gap: 15px;
+  }
+
+  .logo {
+    font-size: 17px;
+  }
+
+  .search {
+    display: none;
+  }
+
+  .nav-icons {
+    margin-left: auto;
+  }
+
+  .menu-btn {
+    display: block;
+  }
+
+  .breadcrumb {
+    padding: 0 15px;
+
+    margin: 15px 0;
+  }
+
+  .mobile-controls {
+    display: flex;
+  }
+
+  .layout {
+    display: block;
+
+    padding: 0 15px;
+  }
+
+  /* Sidebar hidden by default */
+
+  .sidebar {
+    display: none;
+
+    position: fixed;
+
+    left: 0;
+    top: 0;
+
+    width: 280px;
+    height: 100vh;
+
+    z-index: 100;
+
+    border-radius: 0;
+
+    overflow-y: auto;
+
+    box-shadow: 5px 0 20px rgba(0,0,0,.15);
+  }
+
+  .sidebar.show {
+    display: block;
+  }
+
+  .filter-header button {
+    display: block;
+
+    border: none;
+    background: transparent;
+
+    font-size: 18px;
+  }
+
+  .products-top {
+    display: none;
+  }
+
+  .products-grid {
+    grid-template-columns: 1fr;
+
+    gap: 16px;
+  }
+
+  .image-box {
+    height: 220px;
+  }
+
+  .product-card {
+    padding: 14px;
+  }
+}
+
+
+/* ================= LARGE DESKTOP ================= */
+
+@media (min-width: 1280px) {
+
+  .products-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+}
+  </style>
+</head>
+
+<body>
+
+<header class="navbar">
+  <div class="logo">
+    <span>◉</span> ShopKart
+  </div>
+
+  <div class="search">
+    <input type="text" placeholder="Search for products...">
+    <span>⌕</span>
+  </div>
+
+  <div class="nav-icons">
+    <span>🛒</span>
+    <span>♙</span>
+  </div>
+
+  <button class="menu-btn">☰</button>
+</header>
+
+
+<div class="breadcrumb">
+  Electronics &nbsp;›&nbsp; Laptops
+</div>
+
+
+<div class="mobile-controls">
+  <button onclick="toggleFilters()">☷ Filters</button>
+  <button>⇅ Sort</button>
+</div>
+
+
+<main class="layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+
+    <div class="filter-header">
+      <h3>Filters</h3>
+      <button onclick="toggleFilters()">✕</button>
+    </div>
+
+    <div class="filter-section">
+      <h4>Category</h4>
+
+      <label><input type="checkbox"> Laptops</label>
+      <label><input type="checkbox"> Desktops</label>
+      <label><input type="checkbox"> Tablets</label>
+      <label><input type="checkbox"> Accessories</label>
+    </div>
+
+    <div class="filter-section">
+      <h4>Price Range</h4>
+
+      <label><input type="checkbox"> ₹0–₹30,000</label>
+      <label><input type="checkbox"> ₹30,000–₹50,000</label>
+      <label><input type="checkbox"> ₹50,000–₹70,000</label>
+      <label><input type="checkbox"> ₹70,000+</label>
+    </div>
+
+    <div class="filter-section">
+      <h4>Brand</h4>
+
+      <label><input type="checkbox"> Dell</label>
+      <label><input type="checkbox"> HP</label>
+      <label><input type="checkbox"> Lenovo</label>
+      <label><input type="checkbox"> Apple</label>
+    </div>
+
+    <button class="apply-btn">Apply Filters</button>
+
+  </aside>
+
+
+  <!-- PRODUCTS AREA -->
+  <section class="products-area">
+
+    <div class="products-top">
+      <strong>Showing 12 results</strong>
+
+      <select>
+        <option>Popularity</option>
+        <option>Price: Low to High</option>
+        <option>Price: High to Low</option>
+      </select>
+    </div>
+
+
+    <div class="products-grid">
+
+      <!-- PRODUCT 1 -->
+      <article class="product-card">
+
+        <div class="image-box">
+          <span class="badge sale">SALE</span>
+          <span class="heart">♡</span>
+          <img src="https://images.unsplash.com/photo-1593642702821-c8da6771f0c6?w=600" alt="Dell Inspiron 15">
+        </div>
+
+        <div class="category">Laptops</div>
+
+        <h3>Dell Inspiron 15</h3>
+
+        <div class="rating">
+          ★★★★★ <span>(120)</span>
+        </div>
+
+        <div class="price">
+          ₹45,990
+          <del>₹55,990</del>
+        </div>
+
+        <button class="cart-btn">Add to Cart</button>
+
+      </article>
+
+
+      <!-- PRODUCT 2 -->
+      <article class="product-card">
+
+        <div class="image-box">
+          <span class="badge new">NEW</span>
+          <span class="heart">♡</span>
+          <img src="https://images.unsplash.com/photo-1603302576837-37561b2e2302?w=600" alt="HP Pavilion">
+        </div>
+
+        <div class="category">Laptops</div>
+
+        <h3>HP Pavilion</h3>
+
+        <div class="rating">
+          ★★★★☆ <span>(84)</span>
+        </div>
+
+        <div class="price">
+          ₹52,990
+          <del>₹62,990</del>
+        </div>
+
+        <button class="cart-btn">Add to Cart</button>
+
+      </article>
+
+
+      <!-- PRODUCT 3 -->
+      <article class="product-card">
+
+        <div class="image-box">
+          <span class="badge new">NEW</span>
+          <span class="heart">♡</span>
+          <img src="https://images.unsplash.com/photo-1593642532744-d377ab507dc8?w=600" alt="Lenovo IdeaPad">
+        </div>
+
+        <div class="category">Laptops</div>
+
+        <h3>Lenovo IdeaPad</h3>
+
+        <div class="rating">
+          ★★★★☆ <span>(64)</span>
+        </div>
+
+        <div class="price">
+          ₹38,990
+          <del>₹44,990</del>
+        </div>
+
+        <button class="cart-btn">Add to Cart</button>
+
+      </article>
+
+
+      <!-- PRODUCT 4 -->
+      <article class="product-card">
+
+        <div class="image-box">
+          <span class="heart">♡</span>
+          <img src="https://images.unsplash.com/photo-1611078489935-0cb964de46d6?w=600" alt="MacBook Air">
+        </div>
+
+        <div class="category">Laptops</div>
+
+        <h3>MacBook Air M2</h3>
+
+        <div class="rating">
+          ★★★★★ <span>(150)</span>
+        </div>
+
+        <div class="price">
+          ₹89,000
+          <del>₹99,000</del>
+        </div>
+
+        <button class="cart-btn">Add to Cart</button>
+
+      </article>
+
+
+      <!-- PRODUCT 5 -->
+      <article class="product-card">
+
+        <div class="image-box">
+          <span class="badge new">NEW</span>
+          <span class="heart">♡</span>
+          <img src="https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?w=600" alt="ASUS Vivobook">
+        </div>
+
+        <div class="category">Laptops</div>
+
+        <h3>ASUS Vivobook</h3>
+
+        <div class="rating">
+          ★★★★☆ <span>(96)</span>
+        </div>
+
+        <div class="price">
+          ₹41,990
+          <del>₹49,990</del>
+        </div>
+
+        <button class="cart-btn">Add to Cart</button>
+
+      </article>
+
+
+      <!-- PRODUCT 6 -->
+      <article class="product-card">
+
+        <div class="image-box">
+          <span class="heart">♡</span>
+          <img src="https://images.unsplash.com/photo-1593642632823-8f785ba67e45?w=600" alt="Dell XPS 13">
+        </div>
+
+        <div class="category">Laptops</div>
+
+        <h3>Dell XPS 13</h3>
+
+        <div class="rating">
+          ★★★★★ <span>(73)</span>
+        </div>
+
+        <div class="price">
+          ₹89,990
+          <del>₹1,05,000</del>
+        </div>
+
+        <button class="cart-btn">Add to Cart</button>
+
+      </article>
+
+
+      <!-- PRODUCT 7 -->
+      <article class="product-card">
+
+        <div class="image-box">
+          <span class="heart">♡</span>
+          <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=600" alt="Acer Aspire">
+        </div>
+
+        <div class="category">Laptops</div>
+
+        <h3>Acer Aspire 5</h3>
+
+        <div class="rating">
+          ★★★★☆ <span>(61)</span>
+        </div>
+
+        <div class="price">
+          ₹39,990
+          <del>₹45,990</del>
+        </div>
+
+        <button class="cart-btn">Add to Cart</button>
+
+      </article>
+
+
+      <!-- PRODUCT 8 -->
+      <article class="product-card">
+
+        <div class="image-box">
+          <span class="badge sale">SALE</span>
+          <span class="heart">♡</span>
+          <img src="https://images.unsplash.com/photo-1531297484001-80022131f5a1?w=600" alt="MSI Modern">
+        </div>
+
+        <div class="category">Laptops</div>
+
+        <h3>MSI Modern 14</h3>
+
+        <div class="rating">
+          ★★★★☆ <span>(49)</span>
+        </div>
+
+        <div class="price">
+          ₹49,990
+          <del>₹57,990</del>
+        </div>
+
+        <button class="cart-btn">Add to Cart</button>
+
+      </article>
+
+    </div>
+
+  </section>
+
+</main>
+
+<script>
+function toggleFilters() {
+  document.getElementById("sidebar").classList.toggle("show");
+}
+</script>
+
+</body>
+</html>

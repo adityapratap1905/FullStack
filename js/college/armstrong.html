@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Armstrong Number Checker</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            width: 350px;
+            text-align: center;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        h2 {
+            color: #333;
+        }
+
+        input {
+            width: 90%;
+            padding: 12px;
+            margin: 15px 0;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        button {
+            padding: 12px 25px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        #result {
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h2>Armstrong Number Checker</h2>
+
+        <input type="number" id="num" placeholder="Enter a number">
+
+        <br>
+
+        <button onclick="checkArmstrong()">Check</button>
+
+        <p id="result"></p>
+    </div>
+
+    <script>
+        function checkArmstrong() {
+
+            let num = Number(document.getElementById("num").value);
+            let original = num;
+            let sum = 0;
+            let digits = String(num).length;
+
+            while (num > 0) {
+                let digit = num % 10;
+                sum = sum + digit ** digits;
+                num = Math.floor(num / 10);
+            }
+
+            if (sum === original) {
+                document.getElementById("result").innerHTML =
+                    "Yes, it is an Armstrong number";
+            } else {
+                document.getElementById("result").innerHTML =
+                    "No, it is not an Armstrong number";
+            }
+        }
+    </script>
+
+</body>
+</html>

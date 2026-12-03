@@ -1,4 +1,10 @@
-var age=25;
-if(true){
-    console.log(age);
+function abc() {
+    console.log(obj.name);
 }
+
+var obj = {
+    name: "Ayush",
+    show: abc
+};
+
+obj.show();

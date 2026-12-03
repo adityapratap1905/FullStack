@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            box-sizing:border-box;
+        }
+        body{
+            color:white;
+            background:#222;
+            font-family: Arial, Helvetica, sans-serif;
+            margin:0;
+        }
+
+        .container{
+            width:90%;
+            max-width:1200px;
+            padding:30px;
+            margin:20px auto;
+            border-radius:8px;
+            background:#111;
+
+        }
+
+        button{
+            cursor:pointer;
+            border:none;
+            border-radius:4px;
+            padding:10px 20px;
+            margin-right:10px;
+        }
+
+        .play{
+            background:white;
+            color:black;
+        }
+
+        .info{
+            background:brown;
+            color:white
+        }
+
+        .description{
+            line-height:1.5;
+            max-width:650px;
+            color:#ddd;
+        }
+
+        h1{
+            margin:0 0 15px;
+            font-size:40px;
+        }
+
+        .section{
+            margin-top:40px;
+        }
+
+        .section h2{
+            margin-bottom:10px;
+            font-size:20px;
+        }
+
+        .movies{
+            display:flex;
+            gap:20px;
+            overflow-x:auto;
+            overflow-y:hidden;
+            padding-bottom:10px;
+        }
+
+        .movie{
+            display:flex;
+            flex:0 0 180px;
+            padding:12px;
+            height:95px;
+            align-items:flex-end;
+            border-radius:4px;
+            font-size:14px;
+        }
+
+        .movies::-webkit-scrollbar{
+            height:8px;
+        }
+
+        .movies::-webkit-scrollbar-track{
+            border-radius:4px;
+            background:#333;
+        }
+
+        .movies::-webkit-scrollbar-thumb{
+            background:#888;
+            border-radius:4px;
+        }
+
+         .pink {
+            background-color: #d44a98;
+        }
+
+        .blue {
+            background-color: #1769df;
+        }
+
+        .yellow {
+            background-color: #ffc400;
+            color: black;
+        }
+
+        .orange {
+            background-color: #ff481b;
+        }
+
+        .dark {
+            background-color: #263c49;
+        }
+
+        .green {
+            background-color: #58d91d;
+            color: black;
+        }
+
+        @media (max-width:900){
+            .container{
+                
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Midnight Horizon</h1>
+        <p class="description">
+          A stranded astronaut must choose between saving her crew or completing humanity's last mission before the signal fades forever.  
+        </p>
+        <button class="play">Play</button>
+        <button class="info">More info</button>
+
+        <div class="section">
+            <h2>Trending Now</h2>
+            <div class="movies">
+                
+                <div class="movie pink">Neon Drift</div>
+                <div class="movie dark">Slent Harbor</div>
+                <div class="movie yellow">Echo Chamber</div>
+                <div class="movie blue">Last Light</div>
+                <div class="movie orange">Glass City</div>
+                <div class="movie dark">The Long Dark</div> 
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Continue Watching</h2>
+            <div class="movies">
+                <div class="movie yellow">Echo Chamber</div>
+                <div class="movie orange">Glass City</div>
+                <div class="movie pink">Neon Drift</div>
+                <div class="movie orange">Wildfire</div>
+                <div class="movie dark">Silent Harbor</div>
+                <div class="movie dark">The Long Dark</div>
+
+            </div>
+
+        </div>
+
+        <div class="section">
+
+            <h2>Action Movies</h2>
+
+            <div class="movies">
+
+                <div class="movie blue">Last Light</div>
+                <div class="movie green">Paper Moon</div>
+                <div class="movie dark">The Long Dark</div>
+                <div class="movie dark">Silent Harbor</div>
+                <div class="movie pink">Neon Drift</div>
+                <div class="movie orange">Wildfire</div>
+
+            </div>
+
+        </div>
+    </div>
+</body>
+</html>

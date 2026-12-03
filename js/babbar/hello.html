@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <style>
+        .done {
+            color: darkseagreen;
+            text-decoration: line-through solid black 2px;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>My First JavaScript</h1>
+    ​
+    <button type="button" onclick="document.getElementById('demo').innerHTML = Date()">
+        Click me to display Date and Time.</button>
+    ​
+    <p id="demo"></p>
+
+    <p>Instructions for life:</p>
+
+    <ul>
+        <li>Eat</li>
+        <li>Sleep</li>
+        <li>Repeat</li>
+    </ul>
+    ​
+</body>
+<script>
+    const listItems = document.querySelectorAll("li");
+
+    function toggleDone(e) {
+        if (!e.target.className) {
+            e.target.className = "done";
+        } else {
+            e.target.className = "";
+        }
+    }
+
+    listItems.forEach((item) => {
+        item.addEventListener("click", toggleDone);
+    });
+</script>
+
+</html>
+​
